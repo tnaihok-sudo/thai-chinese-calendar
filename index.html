@@ -776,7 +776,7 @@ document.querySelectorAll(".navs a[data-art]").forEach(n=>{if(location.protocol!
 </script>
 <script type="module">
 // วันส่วนตัว: ล็อกอิน Google ผ่าน Firebase ข้อมูลเก็บใน Firestore ที่ users/{uid} อ่านเขียนได้เฉพาะเจ้าของบัญชี ไม่มีข้อมูลส่วนตัวในไฟล์นี้
-const FB_CONFIG=null; // วางค่า firebaseConfig จาก Firebase console ที่นี่
+const FB_CONFIG={apiKey:"AIzaSyCEerTP5M45qxEWpSwXCBVPRN6zjGS5WiM",authDomain:"kcalendar-8c9e4.firebaseapp.com",projectId:"kcalendar-8c9e4",storageBucket:"kcalendar-8c9e4.firebasestorage.app",messagingSenderId:"622188395662",appId:"1:622188395662:web:87d0f65d0433a6cb841ddf"}; // ค่านี้เปิดเผยได้ ความปลอดภัยอยู่ที่กฎ Firestore
 const V="13.4.0",$=id=>document.getElementById(id),st=t=>$("pvst").textContent=t;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const okHost=location.protocol==="https:"&&!/claude\.ai$|claudeusercontent\.com$/.test(location.hostname);
