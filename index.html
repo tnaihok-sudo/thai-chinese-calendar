@@ -187,7 +187,7 @@ button.dc{font-weight:400}.dc:hover{border-color:var(--gold)}.dc.empty{backgroun
 <div class="cal" id="cal" role="grid"></div>
 <div class="legend">
 <span><i class="chip good">วันธงชัย</i><i class="chip good">วันอธิบดี</i> วันดี</span>
-<span><i class="chip bad">วันอุบาทว์</i><i class="chip bad">วันโลกาวินาศน์</i><i class="chip bad">อวมานโอน</i><i class="chip bad">กระทิงวัน</i> วันไม่ดี (ถ้าตรงวันเทพเจ้า ป้ายวันไม่ดีจะจางลง)</span>
+<span><i class="chip bad">วันอุบาทว์</i><i class="chip bad">วันโลกาวินาศน์</i><i class="chip bad">อวมานโอน</i><i class="chip bad">กระทิงวัน</i> วันไม่ดี (กระทิงวันนับเฉพาะข้างขึ้น ถ้าตรงวันเทพเจ้า ป้ายวันไม่ดีจะจางลง)</span> <span><i class="chip bad">ห้ามทำการมงคล</i> ติดวันอุบาทว์หรือโลกาวินาศน์ของปี ดิถีมหาสูญ ดิถีพิฆาต กระทิงวัน ฤกษ์ล่างเสีย หรือวันจันทร์ดับ (กดดูเหตุผล)</span>
 <span><i class="chip pra">วันพระ</i> ขึ้น/แรม 8 ค่ำ, 15 ค่ำ (แรม 14 ค่ำ ในเดือนขาด)</span>
 <span><i class="mv" style="display:inline-block">จันทร์ ย้ายราศี</i> มีดาวย้ายราศีในวันนั้น (กดดูเวลา)</span>
 <span><i class="hd g">黄道</i> วันดี <i class="hd b">黑道</i> วันไม่ดี (ตามเทพประจำวัน 12 องค์)</span>
@@ -705,8 +705,25 @@ function dayInfo(y,m,d){const t=T0(y,m,d,12,0),a=attata(t),cs=a.cs,lu=lunarDate(
  const ev=[],ds=[y,m,d].join();for(const c of [cs,cs+1]){if(ymd(songkran(c)).join()===ds)ev.push("มหาสงกรานต์");if(ymd(lertT(c)).join()===ds)ev.push("เถลิงศก")}
  if(cn.month===1&&!cn.leap&&cn.day===1)ev.push("ตรุษจีน");
  const tk=termsOf(y)[[y,m,d].join("-")];
- const kt=lu.k===lu.M,bad=kt||I_bad(kens,isOn);
- return {y,m,d,t,wd,cs,lu,cn,ci,kens,isOn,av,pra,ev,term:tk,mv:moves(y,m,d),kt,bad}}
+ const kt=lu.up&&lu.k===lu.M,ban=banOf(y,m,d,wd,lu,kens,kt),bad=ban.length>0||I_bad(kens,isOn);
+ return {y,m,d,t,wd,cs,lu,cn,ci,kens,isOn,av,pra,ev,term:tk,mv:moves(y,m,d),kt,ban,bad}}
+// วันห้ามทำการมงคล: วันอุบาทว์/โลกาวินาศน์ของปี, ดิถีมหาสูญ (ตามราศีอาทิตย์), ดิถีพิฆาต, กระทิงวัน (ข้างขึ้น), ฤกษ์ล่างท้ายวันเป็นมรณะ, วันจันทร์ดับ
+function banOf(y,m,d,wd,lu,kens,kt){const w=wd+1,out=[];
+ for(const k of kens)if(!k[2])out.push(["วัน"+k[0],`ปีนี้วัน${WK[wd]}เป็นวัน${k[0]}`]);
+ const sr=toRasi(sun(attata(T0(y,m,d,12,0))).A)[0];
+ if(MAHASUN[sr]===lu.k)out.push(["ดิถีมหาสูญ",`อาทิตย์อยู่ราศี${RASI[sr]} ห้าม ${lu.k} ค่ำ`]);
+ if(PIKHAT[w]===lu.k)out.push(["ดิถีพิฆาต",`วัน${WK[wd]}ห้าม ${lu.k} ค่ำ`]);
+ if(kt)out.push(["กระทิงวัน",`ขึ้น ${lu.k} ค่ำ ตรงกับเดือน ${lu.M}`]);
+ if(langRerk(T0(y,m,d,23,59)).r===1)out.push(["ฤกษ์ล่างเสีย","ฤกษ์ล่างช่วงท้ายวันเป็นมรณะ"]);
+ if(tithiAt(T0(y,m,d,23,59))<tithiAt(T0(y,m,d,0,0)))out.push(["วันจันทร์ดับ","จันทร์ดับในวันนี้"]);
+ return out}
+// ช่วงฤกษ์บน (หมวดฤกษ์ของจันทร์) และฤกษ์ล่าง ตลอดวัน 00.00-24.00
+function moonRk(t){const a=attata(t),s=sun(a);return rerk(moon(a,s.V).A)[0]}
+function segs(y,m,d,f){const t0=T0(y,m,d),out=[];let prev=f(t0),st=t0;
+ for(let i=10;i<=1440;i+=10){const x=t0+i*60000,v=i===1440?f(x-1000):f(x);
+  if(v!==prev){let lo=x-600000,hi=x;while(hi-lo>20000){const md=(lo+hi)/2;f(md)===prev?lo=md:hi=md}out.push([prev,st,hi]);prev=v;st=hi}}
+ out.push([prev,st,t0+DAY]);return out}
+function rkTxt(L,name){return L.map(([v,a,b],i)=>`<b>${name(v)}</b> ${L.length===1?"ทั้งวัน":i===0?"ถึง "+hhmm(b)+" น.":i===L.length-1?"ตั้งแต่ "+hhmm(a)+" น.":hhmm(a)+"–"+hhmm(b)+" น."}`).join(" → ")}
 function I_bad(kens,isOn){return isOn||kens.some(k=>!k[2])}
 function thaiMonthName(y,m,d){const o=thaiLunarJD(jdOf(y,m,d));return "เดือน"+THM2(o.m,o.ct)}
 const pvEsc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -720,7 +737,7 @@ let cur;
 function cell(I,isToday){const lu=I.lu,cn=I.cn,g=I.ci.god;
  const showTM=lu.D===1||I.d===1,thL=`${lu.up?"ขึ้น":"แรม"} ${lu.k} ค่ำ`;
  const cnL=cn.day===1?`${cn.leap?"閏":""}${CN_MON[cn.month-1]}月`:CN_DAYNUM[cn.day-1];
- const b=[];if(I.pra)b.push('<i class="chip pra">วันพระ</i>');
+ const b=[];if(I.ban.length)b.push('<i class="chip bad ban">ห้ามทำการมงคล</i>');if(I.pra)b.push('<i class="chip pra">วันพระ</i>');
  for(const k of I.kens)b.push(`<i class="chip ${k[2]?"good":"bad"}">${k[0]}</i>`);
  if(I.isOn)b.push('<i class="chip bad">อวมานโอน</i>');
  if(I.kt)b.push('<i class="chip bad">กระทิงวัน</i>');
@@ -755,13 +772,16 @@ function detail(d){const I=cur.days[d-1],lu=I.lu,cn=I.cn,ci=I.ci,g=ci.god,o=ci.o
  ["เทพประจำวัน",`<span class="${g[2]?"cn-g":"cn-b"}">${cnGodTxt(g)}</span>`],["建除 ประจำวัน",`<span class="${o[2]===1?"cn-g":o[2]<0?"cn-b":""}">${cnOffTxt(o)}</span>`],
  ["ทิศมงคล",`喜神 ${dr.xi[0]} ${dr.xi[1]} · 财神 ${dr.cai[0]} ${dr.cai[1]} · 福神 ${dr.fu[0]} ${dr.fu[1]}`],
  ["ยาม黄道 (ยามดี)",ci.hrs.filter(x=>x.good).map(x=>`${CN_BR[x.hb]} ${CN_HR[x.hb]}`).join(" · ")],
+ ["ฤกษ์บน",rkTxt(segs(I.y,I.m,I.d,moonRk),v=>RK_GRP9[v%9])],
+ ["ฤกษ์ล่าง",rkTxt(segs(I.y,I.m,I.d,t=>{const q=langRerk(t);return q.r}),v=>LANG_NAMES[v-1])],
  ["อวมาน",`${I.av} ${I.isOn?'<span class="cn-b">(อวมานโอน ห้ามตั้งฤกษ์มงคล)</span>':""}`]];
  if(I.mv.length)rows.unshift(["ดาวย้ายราศี",I.mv.map(x=>`<b>${x.n}</b> ย้ายจากราศี${RASI[x.from]} ไปราศี${RASI[x.to]} เวลา ${hhmm(x.t)} น.${x.back?" (ถอยหลัง)":""}`).join("<br>")]);
  {const P=privOf(I);if(P.length)rows.unshift(["วันส่วนตัว",P.map(e=>`<span class="gpv">${pvEsc(e.name)}${e.y?` (ครบ ${I.y-e.y} ปี)`:""}</span>`).join("<br>")])}
+ if(I.ban.length)rows.unshift(["ห้ามทำการมงคล",'<span class="cn-b">'+I.ban.map(x=>`<b>${x[0]}</b> ${x[1]}`).join("<br>")+"</span>"]);
  if(godsOf(cn).length)rows.unshift(["วันเทพเจ้า",godsOf(cn).map(g=>`<span class="gred">${gName(g)}</span>`).join("<br>")]);
  if(I.term!==undefined)rows.push(["节气",`${CN_JQ[I.term]} ${CN_JQ_TH[I.term]}`]);
- const tags=[];if(I.pra)tags.push("วันพระ");for(const k of I.kens)tags.push("วัน"+k[0]);if(I.kt)tags.push("กระทิงวัน");if(I.isOn)tags.push("อวมานโอน");for(const e of I.ev)tags.push(e);
- $("det").innerHTML=`<h3>วัน${WK[I.wd]}ที่ ${I.d} ${TH_MON[I.m-1]} ${I.y+543}</h3>${tags.length?`<p>${tags.map(x=>`<i class="chip ${/ธงชัย|อธิบดี/.test(x)?"good":/อุบาทว์|โลกา|กระทิง|อวมาน/.test(x)?"bad":x==="วันพระ"?"pra":"ev"}">${x}</i>`).join(" ")}</p>`:""}<dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`;
+ const tags=[];if(I.ban.length)tags.push("ห้ามทำการมงคล");if(I.pra)tags.push("วันพระ");for(const k of I.kens)tags.push("วัน"+k[0]);if(I.kt)tags.push("กระทิงวัน");if(I.isOn)tags.push("อวมานโอน");for(const e of I.ev)tags.push(e);
+ $("det").innerHTML=`<h3>วัน${WK[I.wd]}ที่ ${I.d} ${TH_MON[I.m-1]} ${I.y+543}</h3>${tags.length?`<p>${tags.map(x=>`<i class="chip ${/ธงชัย|อธิบดี/.test(x)?"good":/อุบาทว์|โลกา|กระทิง|อวมาน|ห้าม/.test(x)?"bad":x==="วันพระ"?"pra":"ev"}">${x}</i>`).join(" ")}</p>`:""}<dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`;
  $("det").hidden=false;
  document.querySelectorAll(".dc.sel").forEach(x=>x.classList.remove("sel"));document.querySelector(`.dc[data-d="${d}"]`).classList.add("sel");
  $("det").scrollIntoView({behavior:"smooth",block:"nearest"})}
