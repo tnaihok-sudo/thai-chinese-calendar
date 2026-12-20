@@ -186,11 +186,8 @@ button.dc{font-weight:400}.dc:hover{border-color:var(--gold)}.dc.empty{backgroun
 <div class="mhead"><h2 id="mttl"></h2><p id="msub"></p></div>
 <div class="cal" id="cal" role="grid"></div>
 <div class="legend">
-<span><i class="chip good">วันธงชัย</i><i class="chip good">วันอธิบดี</i> วันดี</span>
-<span><i class="chip bad">วันอุบาทว์</i><i class="chip bad">วันโลกาวินาศน์</i><i class="chip bad">อวมานโอน</i><i class="chip bad">กระทิงวัน</i> วันไม่ดี (กระทิงวันนับเฉพาะข้างขึ้น ถ้าตรงวันเทพเจ้า ป้ายวันไม่ดีจะจางลง)</span> <span><i class="chip bad">ห้ามทำการมงคล</i> ติดวันอุบาทว์หรือโลกาวินาศน์ของปี ดิถีมหาสูญ ดิถีพิฆาต กระทิงวัน ฤกษ์ล่างเสีย หรือวันจันทร์ดับ (กดดูเหตุผล)</span>
 <span><i class="chip pra">วันพระ</i> ขึ้น/แรม 8 ค่ำ, 15 ค่ำ (แรม 14 ค่ำ ในเดือนขาด)</span>
-<span><i class="mv" style="display:inline-block">จันทร์ ย้ายราศี</i> มีดาวย้ายราศีในวันนั้น (กดดูเวลา)</span>
-<span><i class="hd g">黄道</i> วันดี <i class="hd b">黑道</i> วันไม่ดี (ตามเทพประจำวัน 12 องค์)</span>
+<span>กดที่วันเพื่อดูวันธงชัย อธิบดี อุบาทว์ โลกาวินาศน์ อวมานโอน กระทิงวัน ห้ามทำการมงคล 黄道/黑道 และดาวย้ายราศี</span>
 </div>
 <section id="det" class="det" hidden></section>
 <details class="pvx" id="pvx"><summary>วันส่วนตัว (เห็นเฉพาะเจ้าของบัญชี)</summary>
@@ -738,18 +735,14 @@ let cur;
 function cell(I,isToday){const lu=I.lu,cn=I.cn,g=I.ci.god;
  const showTM=lu.D===1||I.d===1,thL=`${lu.up?"ขึ้น":"แรม"} ${lu.k} ค่ำ`;
  const cnL=cn.day===1?`${cn.leap?"閏":""}${CN_MON[cn.month-1]}月`:CN_DAYNUM[cn.day-1];
- const b=[];if(I.ban.length)b.push('<i class="chip bad ban">ห้ามทำการมงคล</i>');if(I.pra)b.push('<i class="chip pra">วันพระ</i>');
- for(const k of I.kens)b.push(`<i class="chip ${k[2]?"good":"bad"}">${k[0]}</i>`);
- if(I.isOn)b.push('<i class="chip bad">อวมานโอน</i>');
- if(I.kt)b.push('<i class="chip bad">กระทิงวัน</i>');
+ const b=[];if(I.pra)b.push('<i class="chip pra">วันพระ</i>');
  for(const e of I.ev)b.push(`<i class="chip ev">${e}</i>`);
  if(I.term!==undefined)b.push(`<i class="chip jq" title="${CN_JQ_TH[I.term]}">${CN_JQ[I.term]}</i>`);
  return `<button type="button" class="dc w${I.wd}${godsOf(cn).length?" hasgod":""}${isToday?" today":""}${I.pra?" ispra":""}" data-d="${I.d}" role="gridcell" aria-label="${I.d} ${TH_MON[I.m-1]} ${lu.txt}">
 ${gdHtml(I)}<span class="mid"><span class="dn">${I.d}<small class="wk">${WK[I.wd]}</small></span></span>
 <span class="th${lu.D===15?" full":lu.D===30||(lu.D===29&&I.pra)?" new":""}"><span class="ph">${lu.up?"ขึ้น":"แรม"}</span><b>${lu.k}</b><span class="kk">ค่ำ</span><small>${thaiMonthName(I.y,I.m,I.d)}</small></span>
 <span class="cn${cn.day===1?" c1":""}" title="${cn.len===30?"เดือนใหญ่ 30 วัน":"เดือนเล็ก 29 วัน"}">${[...`${cn.leap?"閏":""}${CN_MON[cn.month-1]}月${CN_DAYNUM[cn.day-1]}`].map(ch=>`<i>${ch}</i>`).join("")}</span>
-<span class="bd">${b.join("")}</span>
-<span class="hd ${g[2]?"g":"b"}">${g[2]?"黄道":"黑道"} <b>${g[0]}</b></span>${I.mv.length?`<span class="mv">${I.mv.map(x=>x.n).join(" ")} ย้ายราศี</span>`:""}</button>`}
+<span class="bd">${b.join("")}</span></button>`}
 function render(){const y=cur[0],m=cur[1];$("mo").value=m;$("yr").value=y+543;
  const first=new Date(T0(y,m,1)).getUTCDay(),n=new Date(Date.UTC(y,m,0)).getUTCDate();
  const now=new Date(Date.now()+7*3600000),tq=[now.getUTCFullYear(),now.getUTCMonth()+1,now.getUTCDate()];
