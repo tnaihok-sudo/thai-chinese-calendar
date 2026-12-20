@@ -123,7 +123,7 @@ button.dc{font-weight:400}.dc:hover{border-color:var(--gold)}.dc.empty{backgroun
 .det{background:var(--card);border-radius:12px;padding:14px 18px;margin:14px 0;border-left:5px solid var(--gold);box-shadow:0 1px 3px rgba(0,0,0,.08)}.det h3{font:500 20px Mitr,Sarabun,sans-serif;margin:0 0 6px}
 .det dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:6px 18px;margin:8px 0 0}.det dt{font-size:13px;color:var(--muted);font-weight:600}.det dd{margin:0}
 .cn-g{color:#2e7d32;font-weight:600}.cn-b{color:#c0392b;font-weight:600}
-.ne{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:2px}.ne tr{display:grid;grid-template-columns:repeat(6,1fr)}.ne td{border:1px solid rgba(128,128,128,.35);text-align:center;padding:3px 1px;line-height:1.25}.ne td b,.ne td small,.ne td span{display:block}.ne td small{font-size:10px;color:var(--muted)}.ne td span{font-size:17px;font-weight:700}.ne-j{color:#c0392b}.ne-z{color:#b9770e}.ne-x{color:inherit;opacity:.75}.ne-n{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.ne{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:2px}.ne tr{display:grid;grid-template-columns:repeat(6,1fr)}.ne td{border:1px solid rgba(128,128,128,.35);text-align:center;padding:3px 1px;line-height:1.25}.ne td b,.ne td small,.ne td span{display:block}.ne td small{font-size:10px;color:var(--muted)}.ne td span{font-size:17px;font-weight:700}.ne-j{color:#c0392b}.ne-z{color:#b9770e}.ne-x{color:inherit;opacity:.75}.ne-n{display:block;font-size:11px;color:var(--muted);margin-top:3px}.ne-g{color:#2e7d32}.hdt td span{font-size:14px}
 @media(max-width:900px){.dc{min-height:118px;padding:5px}.dn{font-size:20px}}
 @media(max-width:640px){.cal{grid-template-columns:1fr;gap:5px}.wh,.dc.empty{display:none}
 .dn .wk{display:block;font:400 12px Sarabun,sans-serif;margin-top:3px}
@@ -632,6 +632,7 @@ function cnNamYang(ci){const yb=ci.B.year.i%12,mb=ci.B.month.i%12,db=ci.B.day.i%
   if(cnGod(db,hb)[2])why.push("黄道");if(NE_GUI[ds].includes(hb))why.push("贵人");if(hb===NE_LU[ds])why.push("禄");
   if(hb===NE_TG[ds])why.push("天官");if(hb===NE_FX[ds])why.push("福星");if(hb!==db&&hb%4===db%4)why.push("三合");if(hb===liu(db))why.push("六合");
   return {r:why.length?"吉":"中",why}})}
+function hdTable(ci){return `<table class="ne hdt"><tr>${ci.hrs.map(x=>`<td title="${x.g[2]?"黄道":"黑道"} ${x.g[0]} ${x.g[1]}${x.clash?" (ชงวัน)":""}"><b>${CN_BR[x.hb]}</b><small>${CN_HR[x.hb]}</small><span class="${x.good?"ne-g":x.g[2]?"ne-x":"ne-j"}">${x.g[0]}</span></td>`).join("")}</tr></table><small class="ne-n">เขียว = 黄道 ยามดี · แดง = 黑道 ยามไม่ดี · จาง = 黄道 แต่ชงวัน</small>`}
 function neTable(ci){const R=cnNamYang(ci),c={"吉":"ne-j","中":"ne-z","凶":"ne-x"};
  return `<table class="ne"><tr>${R.map((x,hb)=>`<td title="${x.why.join(" ")}"><b>${CN_BR[hb]}</b><small>${CN_HR[hb]}</small><span class="${c[x.r]}">${x.r}</span></td>`).join("")}</tr></table><small class="ne-n">吉 ดี · 中 กลาง ๆ · 凶 ไม่ดี (ชงวัน เดือน ปี หรือ 七殺)</small>`}
 /*CN-END*/
@@ -784,7 +785,7 @@ function detail(d){const I=cur.days[d-1],lu=I.lu,cn=I.cn,ci=I.ci,g=ci.god,o=ci.o
  ["วันจีน",`${cn.cn} · ${cn.txt}`],["ก้านฟ้ากิ่งดินของวัน",`${ci.B.day.cn} ${ci.B.day.th} · ${ci.B.day.el}`],
  ["เทพประจำวัน",`<span class="${g[2]?"cn-g":"cn-b"}">${cnGodTxt(g)}</span>`],["建除 ประจำวัน",`<span class="${o[2]===1?"cn-g":o[2]<0?"cn-b":""}">${cnOffTxt(o)}</span>`],
  ["ทิศมงคล",`喜神 ${dr.xi[0]} ${dr.xi[1]} · 财神 ${dr.cai[0]} ${dr.cai[1]} · 福神 ${dr.fu[0]} ${dr.fu[1]}`],
- ["ยาม黄道 (ยามดี)",ci.hrs.filter(x=>x.good).map(x=>`${CN_BR[x.hb]} ${CN_HR[x.hb]}`).join(" · ")],
+ ["ยาม黄道 (ยามดี)",hdTable(ci)],
  ["ยามดีจีนภาคใต้",neTable(ci)],
  ["ฤกษ์บน",rkTxt(segs(I.y,I.m,I.d,moonRk),v=>RK_GRP9[v%9])],
  ["ฤกษ์ล่าง",rkTxt(segs(I.y,I.m,I.d,t=>{const q=langRerk(t);return q.r}),v=>LANG_NAMES[v-1])],
