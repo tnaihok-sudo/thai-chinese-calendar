@@ -1,16 +1,19 @@
 {
+  "id": "./",
   "name": "ปฏิทินไทย–จีน",
   "short_name": "日历",
   "description": "ปฏิทินข้างขึ้นข้างแรมไทยคู่วันจันทรคติจีน วันพระ วันเทพเจ้า และวันส่วนตัว",
-  "start_url": "./",
+  "lang": "th",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#fbf8f2",
   "theme_color": "#8a1c1c",
-  "lang": "th",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
     {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
