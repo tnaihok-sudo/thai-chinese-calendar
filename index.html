@@ -813,7 +813,7 @@ function render(){const y=cur[0],m=cur[1];$("mo").value=m;$("yr").value=y+543;
  $("det").hidden=true;
  try{history.replaceState(null,"",`#${y}-${String(m).padStart(2,"0")}`)}catch(e){}}
 // ดวงจรของวัน: ดาว ณ 06.00 น. (ลัคนาแบบหนังสือ อาทิตย์ขึ้น 06.00) วางแบบวงกลม 12 ราศี เมษอยู่บน เวียนทวนเข็ม
-const TR_GL={"ลัคนา":"ล","อาทิตย์":"๑","จันทร์":"๒","อังคาร":"๓","พุธ":"๔","พฤหัสบดี":"๕","ศุกร์":"๖","เสาร์":"๗","ราหู":"๘","เกตุ":"๙","มฤตยู":"๐"};
+const TR_GL={"ลัคนา":"ลั","อาทิตย์":"๑","จันทร์":"๒","อังคาร":"๓","พุธ":"๔","พฤหัสบดี":"๕","ศุกร์":"๖","เสาร์":"๗","ราหู":"๘","เกตุ":"๙","มฤตยู":"๐"};
 function trWheel(I){const t=T0(I.y,I.m,I.d,6,0),c=compute(t,null).res,R=150,C=160,box={};
  for(const n in TR_GL){const r=toRasi(c[n].A)[0];(box[r]=box[r]||[]).push(n)}
  const ang=r=>(-90-r*30)*Math.PI/180,pt=(a,d)=>[(C+d*Math.cos(a)).toFixed(1),(C+d*Math.sin(a)).toFixed(1)];
