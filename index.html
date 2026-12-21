@@ -178,6 +178,7 @@ button.dc{font-weight:400}.dc:hover{border-color:var(--gold)}.dc.empty{backgroun
 .lul{margin:2px 0;font:500 17px/1.4 Mitr,Sarabun,sans-serif}.lul small{font:400 13px Sarabun,sans-serif;opacity:.75}
 .lur{color:#1f6fd1}:root[data-theme=dark] .lur{color:#7fb8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lur{color:#7fb8ff}}
 .lua{font-size:15px}
+.gzs{margin-top:8px}.gzs>small{display:block;opacity:.7;margin-bottom:2px}
 #det dl.rkd,.rkd{display:block;margin:0 0 14px}.rkd>div{margin-bottom:8px}
 .tw{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 14px}.tw svg{width:min(320px,100%);flex:0 0 auto}
 .tw-o,.tw-l{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}.tw-r{font:400 11px Sarabun,sans-serif;fill:currentColor;opacity:.6;text-anchor:middle;dominant-baseline:middle}
@@ -828,7 +829,7 @@ function trWheel(I){const t=T0(I.y,I.m,I.d,6,0),c=compute(t,null).res,R=150,C=16
  return `<div class="tw"><svg viewBox="0 0 320 320" role="img" aria-label="ดวงจรวันนี้">${g}</svg><div class="tw-k">${tb}</div></div>`}
 function detail(d){const I=cur.days[d-1],lu=I.lu,cn=I.cn,ci=I.ci,g=ci.god,o=ci.off,dr=ci.dir;
  const rows=[
- ["วันจีน",`${cn.cn} · ${cn.txt}`],["ก้านฟ้ากิ่งดิน ปี เดือน วัน",gzTable(ci.B)],
+ ["วันจีน",`${cn.cn} · ${cn.txt}<div class="gzs"><small>ก้านฟ้ากิ่งดิน ปี เดือน วัน</small>${gzTable(ci.B)}</div>`],
  ["เทพประจำวัน",`<span class="${g[2]?"cn-g":"cn-b"}">${cnGodTxt(g)}</span>`],["建除 ประจำวัน",`<span class="${o[2]===1?"cn-g":o[2]<0?"cn-b":""}">${cnOffTxt(o)}</span>`],
  ["ทิศมงคล",cnBagua(ci.B.day.i%10)+`<span class="bg-k"><b><i class="bg-xi">●</i> 喜神 ${dr.xi[0]} ${dr.xi[1]}</b><b><i class="bg-cai">●</i> 财神 ${dr.cai[0]} ${dr.cai[1]}</b><b><i class="bg-fu">●</i> 福神 ${dr.fu[0]} ${dr.fu[1]}</b></span>`],
  ["ยามดีร้ายมาตรฐาน",hdTable(ci)],
