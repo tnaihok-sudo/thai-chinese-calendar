@@ -159,6 +159,12 @@ button.dc{font-weight:400}.dc:hover{border-color:var(--gold)}.dc.empty{backgroun
 .mv{grid-area:mv;display:block;text-align:center;font-size:11.5px;line-height:1.3;padding:1px 4px;border-radius:5px;background:#dbe6f7;color:#1f3f6b;font-weight:600}
 :root[data-theme=dark] .mv{background:#1d2c45;color:#a9c8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mv{background:#1d2c45;color:#a9c8ff}}
 .dc.hasgod .bd .chip.bad{opacity:.4}
+/* day number: bigger, fixed position at top-center (chips go below) */
+.dc{grid-template-areas:"th dn cn" "gd gd gd" "bd bd bd" "hd hd hd" "mv mv mv";grid-template-rows:auto auto 1fr auto auto}
+.mid{align-self:start;justify-self:center}.th,.cn{align-self:start}
+.dn{font-size:clamp(30px,4.6vw,58px);line-height:1}.gd{margin:3px 0}
+@media(min-width:641px) and (max-width:900px){.dc{grid-template-areas:"dn dn dn" "th . cn" "gd gd gd" "bd bd bd" "hd hd hd" "mv mv mv";grid-template-rows:auto auto auto 1fr auto auto}.dn{font-size:clamp(30px,5vw,42px)}}
+@media(max-width:640px){.dc{grid-template-areas:"th dn cn" "th gd cn" "th bd cn" "hd hd hd" "mv mv mv";grid-template-rows:auto auto 1fr auto auto}.mid{align-self:center}.th,.cn{align-self:center}.dn{font-size:54px}}
 .gd span.pvn{color:light-dark(#0b6b2e,#7ee2a0);background:light-dark(#e3f6e8,#123222);border:1px solid light-dark(#9fd8b0,#2f6b45)}
 .gpv{color:light-dark(#0b7a34,#7ee2a0);font-weight:700}
 .pvx{margin:18px 0;background:var(--card);border:1px solid var(--soft);border-radius:12px;padding:12px 16px}
