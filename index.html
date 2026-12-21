@@ -186,12 +186,12 @@ button.dc{font-weight:400}.dc:hover{border-color:var(--gold)}.dc.empty{backgroun
 .bagua .bg-n.bg-e{fill:currentColor;font-size:14px}
 .gzs{margin-top:8px}.gzs>small{display:block;opacity:.7;margin-bottom:2px}
 #det dl.rkd,.rkd{display:block;margin:0 0 14px}.rkd>div{margin-bottom:8px}
-.tw{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 14px}.tw svg{width:min(320px,100%);flex:0 0 auto}
+.tw{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 14px}.tw svg{width:min(420px,100%);flex:0 0 auto}.tw-rk{font:500 9px Sarabun,sans-serif;fill:currentColor;text-anchor:middle;dominant-baseline:middle}.tw-s{stroke:currentColor;stroke-opacity:.35;stroke-width:.7}.tw-sg{fill:#e3f3e5}.tw-sb{fill:#f9e0dc}.tw-sl{fill:#e3edf9}.tw-sl2{fill:#d3e2f5}.tw-cur{stroke:#e8590c;stroke-opacity:1;stroke-width:2.2}.tw-rkx{fill:#b3261e!important}:root[data-theme=dark] .tw-sg{fill:#1d3a22}:root[data-theme=dark] .tw-sb{fill:#45201b}:root[data-theme=dark] .tw-sl{fill:#1a2b42}:root[data-theme=dark] .tw-sl2{fill:#22385a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tw-sg{fill:#1d3a22}:root:not([data-theme=light]) .tw-sb{fill:#45201b}:root:not([data-theme=light]) .tw-sl{fill:#1a2b42}:root:not([data-theme=light]) .tw-sl2{fill:#22385a}}.tw-rb{font-weight:700}.tw-rkl{fill:#1f6fd1}:root[data-theme=dark] .tw-rkl{fill:#7fb8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tw-rkl{fill:#7fb8ff}}
 .tw-o,.tw-l{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}.tw-r{font:400 11px Sarabun,sans-serif;fill:currentColor;opacity:.6;text-anchor:middle;dominant-baseline:middle}
 .tw-p{font:600 20px Sarabun,sans-serif;fill:#8a1c1c;text-anchor:middle;dominant-baseline:middle}.tw-lg{fill:#1f6fd1}
 :root[data-theme=dark] .tw-p{fill:#e0b44a}:root[data-theme=dark] .tw-lg{fill:#7fb8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tw-p{fill:#e0b44a}:root:not([data-theme=light]) .tw-lg{fill:#7fb8ff}}
 .tw-c{font:500 13px Mitr,Sarabun,sans-serif;fill:currentColor;text-anchor:middle}.tw-cs{font-size:11px;opacity:.7}
-.tw-k{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 12px;font-size:14px;flex:1 1 220px}.tw-k b{display:inline-block;width:1.3em;color:#8a1c1c}
+.tw-k{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 12px;font-size:14px;flex:1 1 220px}.tw-k b{display:inline-block;width:1.3em;color:#8a1c1c}
 :root[data-theme=dark] .tw-k b{color:#e0b44a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tw-k b{color:#e0b44a}}
 </style>
 </head>
@@ -822,7 +822,7 @@ function render(){const y=cur[0],m=cur[1];$("mo").value=m;$("yr").value=y+543;
  try{history.replaceState(null,"",`#${y}-${String(m).padStart(2,"0")}`)}catch(e){}}
 // ดวงจรของวัน: ดาว ณ 06.00 น. (ลัคนาแบบหนังสือ อาทิตย์ขึ้น 06.00) วางแบบวงกลม 12 ราศี เมษอยู่บน เวียนทวนเข็ม
 const TR_GL={"ลัคนา":"ลั","อาทิตย์":"๑","จันทร์":"๒","อังคาร":"๓","พุธ":"๔","พฤหัสบดี":"๕","ศุกร์":"๖","เสาร์":"๗","ราหู":"๘","เกตุ":"๙","มฤตยู":"๐"};
-function trWheel(I){const t=T0(I.y,I.m,I.d,6,0),c=compute(t,null).res,R=150,C=160,box={};const mv=new Set((I.mv||[]).map(x=>x.n));
+function trWheel(I){const t=T0(I.y,I.m,I.d,6,0),c=compute(t,null).res,R=150,C=210,box={};const mv=new Set((I.mv||[]).map(x=>x.n));
  for(const n in TR_GL){const r=toRasi(c[n].A)[0];(box[r]=box[r]||[]).push(n)}
  const ang=r=>(-90-r*30)*Math.PI/180,pt=(a,d)=>[(C+d*Math.cos(a)).toFixed(1),(C+d*Math.sin(a)).toFixed(1)];
  let g=`<circle cx="${C}" cy="${C}" r="${R}" class="tw-o"/><circle cx="${C}" cy="${C}" r="38" class="tw-o"/>`;
@@ -830,9 +830,22 @@ function trWheel(I){const t=T0(I.y,I.m,I.d,6,0),c=compute(t,null).res,R=150,C=16
   const [lx,ly]=pt(ang(r),R-14);g+=`<text x="${lx}" y="${ly}" class="tw-r">${RASI[r]}</text>`;
   const L=box[r]||[];L.forEach((n,i)=>{const k=L.length,row=Math.floor(i/3),col=i%3,nr=Math.min(k-row*3,3),d=96-row*26,da=(col-(nr-1)/2)*0.25/(1+row*.3),[px,py]=pt(ang(r)+da,d);
    g+=(mv.has(n)?`<circle cx="${px}" cy="${py}" r="12" class="tw-mvc"/>`:"")+`<text x="${px}" y="${py}" class="tw-p${n==="ลัคนา"?" tw-lg":""}${mv.has(n)?" tw-mv":""}">${TR_GL[n]}</text>`})}
+ {// วงนอก: ฤกษ์บน 27 ช่องตามองศา (ช่องละ 13°20′) และฤกษ์ล่าง 30 ช่องตามดิถี (ช่องละ 12° นับจากอาทิตย์) ของวาร 06.00 น.
+  const R1=178,R2=206,Lang=L=>(-75-L/60)*Math.PI/180,sA=c["อาทิตย์"].A,mA=c["จันทร์"].A,w=waraAt(t);
+  const sec=(a0,a1,r0,r1,cls)=>{const [x0,y0]=pt(a0,r1),[x1,y1]=pt(a1,r1),[x2,y2]=pt(a1,r0),[x3,y3]=pt(a0,r0),lg=Math.abs(a1-a0)>Math.PI?1:0;
+    return `<path d="M${x0},${y0} A${r1},${r1} 0 ${lg} 0 ${x1},${y1} L${x2},${y2} A${r0},${r0} 0 ${lg} 1 ${x3},${y3}Z" class="${cls}"/>`};
+  const lab=(a0,a1,r,txt,cls,id)=>{const am=(a0+a1)/2,bot=Math.sin(am)>0.05,[xa,ya]=pt(bot?a0:a1,r),[xb,yb]=pt(bot?a1:a0,r);
+    return `<path id="${id}" d="M${xa},${ya} A${r},${r} 0 0 ${bot?0:1} ${xb},${yb}" fill="none"/><text class="${cls}"><textPath href="#${id}" startOffset="50%">${txt}</textPath></text>`};
+  let o="";const mn=rerk(mA)[0];
+  for(let n=0;n<27;n++){const a0=Lang(n*800),a1=Lang((n+1)*800),gi=n%9,cls="tw-s "+(RK_GRP_INFO[gi][2]?"tw-sg":"tw-sb")+(n===mn?" tw-cur":"");
+   o+=sec(a0,a1,R,R1,cls)+lab(a0,a1,(R+R1)/2,RK_GRP9[gi],"tw-rk","twu"+I.d+"_"+n)}
+  const md=INT(norm(mA-sA)/720);
+  for(let k=0;k<30;k++){const a0=Lang(sA+k*720),a1=Lang(sA+(k+1)*720),r=((k+1+w)*3)%7||7,cls="tw-s tw-sl"+(k%2?" tw-sl2":"")+(k===md?" tw-cur":"");
+   o+=sec(a0,a1,R1,R2,cls)+lab(a0,a1,(R1+R2)/2,LANG_NAMES[r-1],"tw-rk tw-rkl"+(r===1?" tw-rkx":""),"twd"+I.d+"_"+k)}
+  g=o+g}
  g+=`<text x="${C}" y="${C-6}" class="tw-c">ดวงจร</text><text x="${C}" y="${C+12}" class="tw-c tw-cs">06.00 น.</text>`;
  const tb=Object.keys(TR_GL).filter(n=>n!=="ลัคนา").map(n=>{const [r,d,l]=toRasi(c[n].A);return `<span${mv.has(n)?' class="tw-mvk"':""}><b>${TR_GL[n]}</b> ${n} ${RASI[r]} ${d}°${String(l).padStart(2,"0")}′${mv.has(n)?" (ย้ายวันนี้)":""}</span>`}).join("");
- return `<div class="tw"><svg viewBox="0 0 320 320" role="img" aria-label="ดวงจรวันนี้">${g}</svg><div class="tw-k">${tb}</div></div>`}
+ return `<div class="tw"><svg viewBox="0 0 420 420" role="img" aria-label="ดวงจรวันนี้">${g}</svg><div class="tw-k">${tb}</div></div>`}
 function detail(d){const I=cur.days[d-1],lu=I.lu,cn=I.cn,ci=I.ci,g=ci.god,o=ci.off,dr=ci.dir;
  const cnHtml=`<div class="cnx el${CN_STEM_E[ci.B.day.i%10]}">${cn.cn} · ${cn.txt}</div><div class="gzs"><small>ก้านฟ้ากิ่งดิน ปี เดือน วัน</small>${gzTable(ci.B)}</div><div class="gzs"><small>ยามดีร้ายต๋องซู</small>${neTable(ci)}</div><div class="gzs"><small>ยามดีร้ายมาตรฐาน</small>${hdTable(ci)}</div><div class="gzs"><small>ทิศมงคล</small>`+cnBagua(ci.B.day.i%10)+`<span class="bg-k"><b><i class="bg-xi">●</i> 喜神 ${dr.xi[0]} ${dr.xi[1]}</b><b><i class="bg-cai">●</i> 财神 ${dr.cai[0]} ${dr.cai[1]}</b><b><i class="bg-fu">●</i> 福神 ${dr.fu[0]} ${dr.fu[1]}</b></span>`;
  const rows=[
