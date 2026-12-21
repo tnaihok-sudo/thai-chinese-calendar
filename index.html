@@ -826,7 +826,7 @@ function trWheel(I){const t=T0(I.y,I.m,I.d,6,0),c=compute(t,null).res,R=150,C=16
  const tb=Object.keys(TR_GL).filter(n=>n!=="ลัคนา").map(n=>{const [r,d,l]=toRasi(c[n].A);return `<span><b>${TR_GL[n]}</b> ${n} ${RASI[r]} ${d}°${String(l).padStart(2,"0")}′</span>`}).join("");
  return `<div class="tw"><svg viewBox="0 0 320 320" role="img" aria-label="ดวงจรวันนี้">${g}</svg><div class="tw-k">${tb}</div></div>`}
 function detail(d){const I=cur.days[d-1],lu=I.lu,cn=I.cn,ci=I.ci,g=ci.god,o=ci.off,dr=ci.dir;
- const rows=[["จุลศักราช",I.cs],
+ const rows=[
  ["วันจีน",`${cn.cn} · ${cn.txt}`],["ก้านฟ้ากิ่งดิน ปี เดือน วัน",gzTable(ci.B)],
  ["เทพประจำวัน",`<span class="${g[2]?"cn-g":"cn-b"}">${cnGodTxt(g)}</span>`],["建除 ประจำวัน",`<span class="${o[2]===1?"cn-g":o[2]<0?"cn-b":""}">${cnOffTxt(o)}</span>`],
  ["ทิศมงคล",cnBagua(ci.B.day.i%10)+`<span class="bg-k"><b><i class="bg-xi">●</i> 喜神 ${dr.xi[0]} ${dr.xi[1]}</b><b><i class="bg-cai">●</i> 财神 ${dr.cai[0]} ${dr.cai[1]}</b><b><i class="bg-fu">●</i> 福神 ${dr.fu[0]} ${dr.fu[1]}</b></span>`],
@@ -840,7 +840,7 @@ function detail(d){const I=cur.days[d-1],lu=I.lu,cn=I.cn,ci=I.ci,g=ci.god,o=ci.o
  if(godsOf(cn).length)rows.unshift(["วันเทพเจ้า",godsOf(cn).map(g=>`<span class="gred">${gName(g)}</span>`).join("<br>")]);
  if(I.term!==undefined)rows.push(["节气",`${CN_JQ[I.term]} ${CN_JQ_TH[I.term]}`]);
  const tags=[];if(I.ban.length)tags.push("ห้ามทำการมงคล");if(I.pra)tags.push("วันพระ");for(const k of I.kens)tags.push("วัน"+k[0]);if(I.kt)tags.push("กระทิงวัน");if(I.isOn)tags.push("อวมานโอน");for(const e of I.ev)tags.push(e);
- $("det").innerHTML=`<h3>วัน${WK[I.wd]}ที่ ${I.d} ${TH_MON[I.m-1]} ${I.y+543}</h3><p class="lul">${lu.txt} <small>(ตามปฏิทินไทย)</small></p><p class="lul lur">${lu.real.txt} <small>(ตามดิถีจริง)</small></p><p class="lul lua">${I.av} <small>(อวมาน)</small>${I.isOn?' <span class="cn-b">อวมานโอน ห้ามตั้งฤกษ์มงคล</span>':""}</p>${trWheel(I)}${tags.length?`<p>${tags.map(x=>`<i class="chip ${/ธงชัย|อธิบดี/.test(x)?"good":/อุบาทว์|โลกา|กระทิง|อวมาน|ห้าม/.test(x)?"bad":x==="วันพระ"?"pra":"ev"}">${x}</i>`).join(" ")}</p>`:""}<dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`;
+ $("det").innerHTML=`<h3>วัน${WK[I.wd]}ที่ ${I.d} ${TH_MON[I.m-1]} ${I.y+543}</h3><p class="lul">${lu.txt} จ.ศ. ${I.cs} <small>(ตามปฏิทินไทย)</small></p><p class="lul lur">${lu.real.txt} <small>(ตามดิถีจริง)</small></p><p class="lul lua">${I.av} <small>(อวมาน)</small>${I.isOn?' <span class="cn-b">อวมานโอน ห้ามตั้งฤกษ์มงคล</span>':""}</p>${trWheel(I)}${tags.length?`<p>${tags.map(x=>`<i class="chip ${/ธงชัย|อธิบดี/.test(x)?"good":/อุบาทว์|โลกา|กระทิง|อวมาน|ห้าม/.test(x)?"bad":x==="วันพระ"?"pra":"ev"}">${x}</i>`).join(" ")}</p>`:""}<dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>`;
  $("det").hidden=false;
  document.querySelectorAll(".dc.sel").forEach(x=>x.classList.remove("sel"));document.querySelector(`.dc[data-d="${d}"]`).classList.add("sel");
  $("det").scrollIntoView({behavior:"smooth",block:"nearest"})}
