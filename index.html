@@ -178,6 +178,7 @@ button.dc{font-weight:400}.dc:hover{border-color:var(--gold)}.dc.empty{backgroun
 .lul{margin:2px 0;font:500 17px/1.4 Mitr,Sarabun,sans-serif}.lul small{font:400 13px Sarabun,sans-serif;opacity:.75}
 .lur{color:#1f6fd1}:root[data-theme=dark] .lur{color:#7fb8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lur{color:#7fb8ff}}
 .lua{font-size:15px}
+.bagua .bg-n.bg-e{fill:currentColor;font-size:14px}
 .gzs{margin-top:8px}.gzs>small{display:block;opacity:.7;margin-bottom:2px}
 #det dl.rkd,.rkd{display:block;margin:0 0 14px}.rkd>div{margin-bottom:8px}
 .tw{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 14px}.tw svg{width:min(320px,100%);flex:0 0 auto}
@@ -661,7 +662,7 @@ function cnBagua(st){const g={xi:CN_XI[st],cai:CN_CAI[st],fu:CN_FU[st]},R=78,P=(
   o+=`<polygon points="0,0 ${P(R,a-h)} ${P(R,a+h)}" class="bg-s${ks.length?" bg-"+ks[0]:""}"/>`;
   if(ks.length>1)o+=`<polygon points="0,0 ${P(R,a)} ${P(R,a+h)}" class="bg-s bg-${ks[1]}"/>`;
   o+=`<text x="${P(56,a).split(",")[0]}" y="${+P(56,a).split(",")[1]+5}" class="bg-t">${BG_G[i]}</text><text x="${P(36,a).split(",")[0]}" y="${+P(36,a).split(",")[1]+4}" class="bg-n">${BG_N[i]}</text>`});
- return `<svg class="bagua" viewBox="-82 -82 164 164" role="img" aria-label="แปดทิศ">${o}<circle r="13" class="bg-c"/><text y="4" class="bg-n">${CN_STEM[st]}</text></svg>`}
+ return `<svg class="bagua" viewBox="-82 -82 164 164" role="img" aria-label="แปดทิศ">${o}<circle r="13" class="bg-c"/><text y="4.5" class="bg-n bg-e el${CN_STEM_E[st]}">${CN_STEM[st]}</text></svg>`}
 // ตารางก้านฟ้ากิ่งดินของ ปี เดือน วัน (เสา ณ เที่ยงวัน)
 const CN_STEM_E=[0,0,1,1,2,2,3,3,4,4],CN_BR_E=[4,2,0,0,2,1,1,2,3,3,2,4];
 function gzTable(B){const P=[["ปี",B.year],["เดือน",B.month],["วัน",B.day]],c=f=>P.map(([,x])=>`<td>${f(x)}</td>`).join("");
@@ -829,9 +830,8 @@ function trWheel(I){const t=T0(I.y,I.m,I.d,6,0),c=compute(t,null).res,R=150,C=16
  return `<div class="tw"><svg viewBox="0 0 320 320" role="img" aria-label="ดวงจรวันนี้">${g}</svg><div class="tw-k">${tb}</div></div>`}
 function detail(d){const I=cur.days[d-1],lu=I.lu,cn=I.cn,ci=I.ci,g=ci.god,o=ci.off,dr=ci.dir;
  const rows=[
- ["วันจีน",`${cn.cn} · ${cn.txt}<div class="gzs"><small>ก้านฟ้ากิ่งดิน ปี เดือน วัน</small>${gzTable(ci.B)}</div>`],
+ ["วันจีน",`${cn.cn} · ${cn.txt}<div class="gzs"><small>ก้านฟ้ากิ่งดิน ปี เดือน วัน</small>${gzTable(ci.B)}</div><div class="gzs"><small>ทิศมงคล</small>`+cnBagua(ci.B.day.i%10)+`<span class="bg-k"><b><i class="bg-xi">●</i> 喜神 ${dr.xi[0]} ${dr.xi[1]}</b><b><i class="bg-cai">●</i> 财神 ${dr.cai[0]} ${dr.cai[1]}</b><b><i class="bg-fu">●</i> 福神 ${dr.fu[0]} ${dr.fu[1]}</b></span>`],
  ["เทพประจำวัน",`<span class="${g[2]?"cn-g":"cn-b"}">${cnGodTxt(g)}</span>`],["建除 ประจำวัน",`<span class="${o[2]===1?"cn-g":o[2]<0?"cn-b":""}">${cnOffTxt(o)}</span>`],
- ["ทิศมงคล",cnBagua(ci.B.day.i%10)+`<span class="bg-k"><b><i class="bg-xi">●</i> 喜神 ${dr.xi[0]} ${dr.xi[1]}</b><b><i class="bg-cai">●</i> 财神 ${dr.cai[0]} ${dr.cai[1]}</b><b><i class="bg-fu">●</i> 福神 ${dr.fu[0]} ${dr.fu[1]}</b></span>`],
  ["ยามดีร้ายมาตรฐาน",hdTable(ci)],
  ["ยามดีร้ายต๋องซู",neTable(ci)]];
  const rkRows=[["ฤกษ์บน",rkTxt(segs(I.y,I.m,I.d,moonRk),v=>RK_GRP9[v%9])],
