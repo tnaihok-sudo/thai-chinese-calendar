@@ -616,13 +616,13 @@ function cnDayInfo(t){const B=cnBazi(t),mb=B.month.i%12,db=B.day.i%12,ds=B.day.i
  const hb=Math.floor((new Date(t).getUTCHours()*60+new Date(t).getUTCMinutes()+60)/120)%12;
  return {B,god,off,hrs,hb,hour:hrs[hb],dir:cnDirs(ds),t}}
 const cnGodTxt=g=>`${g[2]?"黄道":"黑道"} ${g[0]} ${g[1]}`,cnOffTxt=o=>`${o[0]} ${o[1]} (${o[2]===1?"ดี":o[2]<0?"ร้าย":"กลาง ๆ"})`;
-// ยามดีจีนภาคใต้ (吉/中/凶 แบบปฏิทินฉีกน่ำเอี๊ยง 南陽堂) ถอดจากตัวอย่างปฏิทินจริง 2007-2026
+// ยามดีจีนภาคใต้ (吉/中/凶 แบบปฏิทินฉีกน่ำเอี๊ยง 南陽堂) ถอดจากตัวอย่างปฏิทินจริง 2007-2026 และ 通書 2017-2018 (ตรงกันทุกยาม)
 // 凶 (ตรงทุกยามที่เก็บมา): กิ่งยามชงกิ่งวัน เดือน หรือปี / ก้านยามเป็น七殺ของก้านวัน(不遇)
 //   เสาเดือน/ปีใช้ของสิ้นวัน: วันที่ตรงกับ节ก็นับเดือนใหม่ทั้งวัน
 // 吉/中 ขึ้นกับเสาวันอย่างเดียว (วันก้านกิ่งเดียวกันได้ผลเหมือนกันทุกครั้ง) จึงใช้ตารางที่เก็บจากปฏิทินจริง NE_T[เสาวัน][ยาม]
 //   ช่อง "?" หรือเสาวันที่ยังไม่มีตัวอย่าง ใช้สูตรประมาณ (ตรงราว 80 เปอร์เซ็นต์): 旬空→中 / 贵人 食神 禄 六合→吉 / 害 亥 长生→中 / 黄道 三合 天官 福星→吉
 const NE_GUI=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[2,6],[3,5],[3,5]],NE_LU=[2,3,5,6,5,6,8,9,11,0],NE_TG=[9,8,0,11,3,2,6,5,6,5],NE_FX=[2,1,0,9,8,7,6,5,4,3],NE_CS=[11,6,2,9,2,9,5,0,8,3],NE_HAI=[7,6,5,4,3,2,1,0,11,10,9,8];
-const NE_T=["?JJZJZ?JJZZZ", "JJJJZ?Z?JJZZ", "?ZZJ?ZJZ?JZZ", "?Z??ZZJJZ?ZZ", "?J?JZJZJ?J?Z", "??JZZZJJJZ??", "?JJZZZJJ?J?Z", "???JZJJZJ?ZZ", "?J?JJJZJ?JZZ", "?JJ?JJZ?JZZZ", "?JJJ?J?JZZZZ", "JJJJJ?ZJZZZZ", "?JZZ?J?Z?ZJJ", "", "ZJ?JJJJJ?ZZZ", "???JZZJJZ?Z?", "?JJZJJJJZZ?J", "?JJZZJJJZ?J?", "?JJJZJZJ?ZZ?", "J?JJZJJ?ZZJZ", "?J?ZJJ?ZJJZZ", "JJJ?J?Z?JJZ?", "", "?JJ?Z?ZZZJJJ", "ZJ?JJJ??J?ZZ", "", "?JJJJZJ??Z??", "?ZZJZJJZZ?J?", "ZJZJZJZZ?J?J", "?ZZJJJZ?J?J?", "?JJZZZ?JZJZ?", "??J?Z?ZZJZJJ", "?J?Z?JZJJJJJ", "ZJZ?ZZJ?ZJZ?", "", "??JJZ?JJJZZ?", "", "", "ZJJJZZZJ?ZJZ", "?ZJJZZZ?Z?J?", "", "JZZZZ?ZZJJJ?", "?ZZ??JJZJJJJ", "??Z?ZJJJZJZJ", "?J?ZJJZJJZZZ", "", "?JZ??ZJJJZ?Z", "", "??JZJJ?J?ZZZ", "?JZ?JJZ?JJJZ", "ZZJZJZ?J?J?Z", "", "?ZZZ?JZZJJ?J", "?JZ?ZJJJZJJ?", "?Z?JZJZJJJZZ", "??JJZJJJJZZ?", "?Z?Z?JJJJZ?Z", "", "?ZJJ?JZJ?ZJJ", ""];
+const NE_T=["?JJZJZ?JJZZZ", "JJJJZ?Z?JJZZ", "?ZZJ?ZJZ?JZZ", "?Z??ZZJJZ?ZZ", "?J?JZJZJ?J?Z", "??JZZZJJJZ??", "?JJZZZJJ?J?Z", "???JZJJZJ?ZZ", "?J?JJJZJ?JZZ", "?JJ?JJZ?JZZZ", "?JJJ?J?JZZZZ", "JJJJJ?ZJZZZZ", "?JZZ?J?Z?ZJJ", "JZZ?ZJJ?ZJJZ", "ZJ?JJJJJ?ZZZ", "J?JJZZJJZ?Z?", "?JJZJJJJZZ?J", "?JJZZJJJZ?J?", "?JJJZJZJ?ZZJ", "J?JJZJJ?ZZJZ", "JJ?ZJJ?ZJJZZ", "JJJ?J?ZZJJZZ", "JZJ??JZZ?JJJ", "ZJJ?Z?ZZZJJJ", "ZJ?JJJ??J?ZZ", "", "?JJJJZJ??Z??", "?ZZJZJJZZ?J?", "ZJZJZJZZ?J?J", "?ZZJJJZ?J?J?", "?JJZZZ?JZJZ?", "??J?Z?ZZJZJJ", "?J?Z?JZJJJJJ", "ZJZ?ZZJ?ZJZ?", "", "??JJZ?JJJZZ?", "", "", "ZJJJZZZJ?ZJZ", "?ZJJZZZ?Z?J?", "", "JZZZZ?ZZJJJ?", "?ZZ??JJZJJJJ", "Z?Z?ZJJJZJZJ", "ZJ?ZJJZJJZZZ", "J?Z?JJJJJZZ?", "?JZ??ZJJJZ?Z", "ZJZ?Z?JJZ?JZ", "JJJZJJ?J?ZZZ", "JJZ?JJZ?JJJZ", "ZZJZJZ?J?JJZ", "ZZJJZ?ZJJ?JJ", "ZZZZ?JZZJJ?J", "ZJZ?ZJJJZJJ?", "?Z?JZJZJJJZZ", "??JJZJJJJZZ?", "?Z?Z?JJJJZ?Z", "", "?ZJJ?JZJ?ZJJ", ""];
 function cnNamYang(ci){const E=cnBazi(ci.t+11.9*36e5),yb=E.year.i%12,mb=E.month.i%12,di=ci.B.day.i,db=di%12,ds=di%10,xun=(db-ds+12)%12,liu=b=>(13-b)%12,T=NE_T[di]||"";
  return ci.hrs.map(({hb,hs})=>{const why=[];
   if(hb===(db+6)%12)why.push("ชงวัน");if(hb===(mb+6)%12)why.push("ชงเดือน");if(hb===(yb+6)%12)why.push("ชงปี");
@@ -789,8 +789,8 @@ function detail(d){const I=cur.days[d-1],lu=I.lu,cn=I.cn,ci=I.ci,g=ci.god,o=ci.o
  ["วันจีน",`${cn.cn} · ${cn.txt}`],["ก้านฟ้ากิ่งดินของวัน",`${ci.B.day.cn} ${ci.B.day.th} · ${ci.B.day.el}`],
  ["เทพประจำวัน",`<span class="${g[2]?"cn-g":"cn-b"}">${cnGodTxt(g)}</span>`],["建除 ประจำวัน",`<span class="${o[2]===1?"cn-g":o[2]<0?"cn-b":""}">${cnOffTxt(o)}</span>`],
  ["ทิศมงคล",`喜神 ${dr.xi[0]} ${dr.xi[1]} · 财神 ${dr.cai[0]} ${dr.cai[1]} · 福神 ${dr.fu[0]} ${dr.fu[1]}`],
- ["ยาม黄道 (ยามดี)",hdTable(ci)],
- ["ยามดีจีนภาคใต้",neTable(ci)],
+ ["ยามดีร้ายมาตรฐาน",hdTable(ci)],
+ ["ยามดีร้ายต๋องซู",neTable(ci)],
  ["ฤกษ์บน",rkTxt(segs(I.y,I.m,I.d,moonRk),v=>RK_GRP9[v%9])],
  ["ฤกษ์ล่าง",rkTxt(segs(I.y,I.m,I.d,t=>{const q=langRerk(t);return q.r}),v=>LANG_NAMES[v-1])],
  ["อวมาน",`${I.av} ${I.isOn?'<span class="cn-b">(อวมานโอน ห้ามตั้งฤกษ์มงคล)</span>':""}`]];
