@@ -834,12 +834,10 @@ function trWheel(I){const t=T0(I.y,I.m,I.d,6,0),c=compute(t,null).res,R=150,C=16
  const tb=Object.keys(TR_GL).filter(n=>n!=="ลัคนา").map(n=>{const [r,d,l]=toRasi(c[n].A);return `<span${mv.has(n)?' class="tw-mvk"':""}><b>${TR_GL[n]}</b> ${n} ${RASI[r]} ${d}°${String(l).padStart(2,"0")}′${mv.has(n)?" (ย้ายวันนี้)":""}</span>`}).join("");
  return `<div class="tw"><svg viewBox="0 0 320 320" role="img" aria-label="ดวงจรวันนี้">${g}</svg><div class="tw-k">${tb}</div></div>`}
 function detail(d){const I=cur.days[d-1],lu=I.lu,cn=I.cn,ci=I.ci,g=ci.god,o=ci.off,dr=ci.dir;
- const cnHtml=`<div class="cnx">${cn.cn} · ${cn.txt}</div><div class="gzs"><small>ก้านฟ้ากิ่งดิน ปี เดือน วัน</small>${gzTable(ci.B)}</div><div class="gzs"><small>ทิศมงคล</small>`+cnBagua(ci.B.day.i%10)+`<span class="bg-k"><b><i class="bg-xi">●</i> 喜神 ${dr.xi[0]} ${dr.xi[1]}</b><b><i class="bg-cai">●</i> 财神 ${dr.cai[0]} ${dr.cai[1]}</b><b><i class="bg-fu">●</i> 福神 ${dr.fu[0]} ${dr.fu[1]}</b></span>`;
+ const cnHtml=`<div class="cnx">${cn.cn} · ${cn.txt}</div><div class="gzs"><small>ก้านฟ้ากิ่งดิน ปี เดือน วัน</small>${gzTable(ci.B)}</div><div class="gzs"><small>ยามดีร้ายต๋องซู</small>${neTable(ci)}</div><div class="gzs"><small>ยามดีร้ายมาตรฐาน</small>${hdTable(ci)}</div><div class="gzs"><small>ทิศมงคล</small>`+cnBagua(ci.B.day.i%10)+`<span class="bg-k"><b><i class="bg-xi">●</i> 喜神 ${dr.xi[0]} ${dr.xi[1]}</b><b><i class="bg-cai">●</i> 财神 ${dr.cai[0]} ${dr.cai[1]}</b><b><i class="bg-fu">●</i> 福神 ${dr.fu[0]} ${dr.fu[1]}</b></span>`;
  const rows=[
  
- ["เทพประจำวัน",`<span class="${g[2]?"cn-g":"cn-b"}">${cnGodTxt(g)}</span>`],["建除 ประจำวัน",`<span class="${o[2]===1?"cn-g":o[2]<0?"cn-b":""}">${cnOffTxt(o)}</span>`],
- ["ยามดีร้ายมาตรฐาน",hdTable(ci)],
- ["ยามดีร้ายต๋องซู",neTable(ci)]];
+ ["เทพประจำวัน",`<span class="${g[2]?"cn-g":"cn-b"}">${cnGodTxt(g)}</span>`],["建除 ประจำวัน",`<span class="${o[2]===1?"cn-g":o[2]<0?"cn-b":""}">${cnOffTxt(o)}</span>`]];
  const rkRows=[["ฤกษ์บน",rkTxt(segs(I.y,I.m,I.d,moonRk),v=>RK_GRP9[v%9])],
  ["ฤกษ์ล่าง",rkTxt(segs(I.y,I.m,I.d,t=>{const q=langRerk(t);return q.r}),v=>LANG_NAMES[v-1])]];
  if(I.mv.length)rkRows.unshift(["ดาวย้ายราศี",I.mv.map(x=>`<b>${x.n}</b> ย้ายจากราศี${RASI[x.from]} ไปราศี${RASI[x.to]} เวลา ${hhmm(x.t)} น.${x.back?" (ถอยหลัง)":""}`).join("<br>")]);
