@@ -186,8 +186,8 @@ button.dc{font-weight:400}.dc:hover{border-color:var(--gold)}.dc.empty{backgroun
 .bagua .bg-n.bg-e{fill:currentColor;font-size:14px}
 .gzs{margin-top:8px}.gzs>small{display:block;opacity:.7;margin-bottom:2px}
 #det dl.rkd,.rkd{display:block;margin:0 0 14px}.rkd>div{margin-bottom:8px}
-.tw{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 14px}.tw svg{width:min(420px,100%);flex:0 0 auto}.tw-rk{font:500 9px Sarabun,sans-serif;fill:currentColor;text-anchor:middle;dominant-baseline:middle}.tw-s{stroke:currentColor;stroke-opacity:.35;stroke-width:.7}.tw-sg{fill:#e3f3e5}.tw-sb{fill:#f9e0dc}.tw-sl{fill:#e3edf9}.tw-sl2{fill:#d3e2f5}.tw-cur{stroke:#e8590c;stroke-opacity:1;stroke-width:2.2}.tw-rkx{fill:#b3261e!important}:root[data-theme=dark] .tw-sg{fill:#1d3a22}:root[data-theme=dark] .tw-sb{fill:#45201b}:root[data-theme=dark] .tw-sl{fill:#1a2b42}:root[data-theme=dark] .tw-sl2{fill:#22385a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tw-sg{fill:#1d3a22}:root:not([data-theme=light]) .tw-sb{fill:#45201b}:root:not([data-theme=light]) .tw-sl{fill:#1a2b42}:root:not([data-theme=light]) .tw-sl2{fill:#22385a}}.tw-rb{font-weight:700}.tw-rkl{fill:#1f6fd1}:root[data-theme=dark] .tw-rkl{fill:#7fb8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tw-rkl{fill:#7fb8ff}}
-.tw-o,.tw-l{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}.tw-r{font:400 11px Sarabun,sans-serif;fill:currentColor;opacity:.6;text-anchor:middle;dominant-baseline:middle}
+.tw{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 14px}.tw svg{width:min(420px,100%);flex:0 0 auto}.tw-rk{font:500 9px Sarabun,sans-serif;fill:currentColor;text-anchor:middle;dominant-baseline:middle}.tw-s{stroke:currentColor;stroke-opacity:.35;stroke-width:.7}.tw-sg{fill:#e3f3e5}.tw-sb{fill:#f9e0dc}.tw-sl{fill:#e3edf9}.tw-sl2{fill:#d3e2f5}.tw-cur{stroke:#e8590c;stroke-opacity:1;stroke-width:2.2}.tw-rkx{fill:#b3261e!important}.tw-tk{stroke:#8a1c1c;stroke-width:2}.tw-tkl{stroke:#1f6fd1}:root[data-theme=dark] .tw-tk{stroke:#e0b44a}:root[data-theme=dark] .tw-tkl{stroke:#7fb8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tw-tk{stroke:#e0b44a}:root:not([data-theme=light]) .tw-tkl{stroke:#7fb8ff}}:root[data-theme=dark] .tw-sg{fill:#1d3a22}:root[data-theme=dark] .tw-sb{fill:#45201b}:root[data-theme=dark] .tw-sl{fill:#1a2b42}:root[data-theme=dark] .tw-sl2{fill:#22385a}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tw-sg{fill:#1d3a22}:root:not([data-theme=light]) .tw-sb{fill:#45201b}:root:not([data-theme=light]) .tw-sl{fill:#1a2b42}:root:not([data-theme=light]) .tw-sl2{fill:#22385a}}.tw-rb{font-weight:700}.tw-rkl{fill:#1f6fd1}:root[data-theme=dark] .tw-rkl{fill:#7fb8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tw-rkl{fill:#7fb8ff}}
+.tw-o,.tw-l{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:1.2}.tw-r{font:400 9.5px Sarabun,sans-serif;fill:currentColor;opacity:.6;text-anchor:middle;dominant-baseline:middle}
 .tw-p{font:600 20px Sarabun,sans-serif;fill:#8a1c1c;text-anchor:middle;dominant-baseline:middle}.tw-lg{fill:#1f6fd1}
 :root[data-theme=dark] .tw-p{fill:#e0b44a}:root[data-theme=dark] .tw-lg{fill:#7fb8ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tw-p{fill:#e0b44a}:root:not([data-theme=light]) .tw-lg{fill:#7fb8ff}}
 .tw-c{font:500 13px Mitr,Sarabun,sans-serif;fill:currentColor;text-anchor:middle}.tw-cs{font-size:11px;opacity:.7}
@@ -827,9 +827,14 @@ function trWheel(I){const t=T0(I.y,I.m,I.d,6,0),c=compute(t,null).res,R=150,C=21
  const ang=r=>(-90-r*30)*Math.PI/180,pt=(a,d)=>[(C+d*Math.cos(a)).toFixed(1),(C+d*Math.sin(a)).toFixed(1)];
  let g=`<circle cx="${C}" cy="${C}" r="${R}" class="tw-o"/><circle cx="${C}" cy="${C}" r="38" class="tw-o"/>`;
  for(let r=0;r<12;r++){const a=ang(r)+Math.PI/12,[x1,y1]=pt(a,38),[x2,y2]=pt(a,R);g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="tw-l"/>`;
-  const [lx,ly]=pt(ang(r),R-14);g+=`<text x="${lx}" y="${ly}" class="tw-r">${RASI[r]}</text>`;
-  const L=box[r]||[];L.forEach((n,i)=>{const k=L.length,row=Math.floor(i/3),col=i%3,nr=Math.min(k-row*3,3),d=96-row*26,da=(col-(nr-1)/2)*0.25/(1+row*.3),[px,py]=pt(ang(r)+da,d);
-   g+=(mv.has(n)?`<circle cx="${px}" cy="${py}" r="12" class="tw-mvc"/>`:"")+`<text x="${px}" y="${py}" class="tw-p${n==="ลัคนา"?" tw-lg":""}${mv.has(n)?" tw-mv":""}">${TR_GL[n]}</text>`})}
+  const [lx,ly]=pt(ang(r),53);g+=`<text x="${lx}" y="${ly}" class="tw-r">${RASI[r]}</text>`;
+}
+ {// วางดาวตามองศาจริง: มุม = สมผุส, ดาวที่ใกล้กันไม่เกิน 9° เลื่อนเข้าด้านใน
+  const LA=L=>(-75-L/60)*Math.PI/180,lv=[];
+  Object.keys(TR_GL).map(n=>[n,norm(c[n].A)]).sort((x,y)=>x[1]-y[1]).forEach(([n,A])=>{
+   let k=0;while(lv.some(([B,j])=>j===k&&Math.min(Math.abs(A-B),21600-Math.abs(A-B))<540))k++;lv.push([A,k]);
+   const a=LA(A),d=Math.max(132-k*23,66),[px,py]=pt(a,d),[t1x,t1y]=pt(a,R-7),[t2x,t2y]=pt(a,R);
+   g+=`<line x1="${t1x}" y1="${t1y}" x2="${t2x}" y2="${t2y}" class="tw-tk${n==="ลัคนา"?" tw-tkl":""}"/>`+(mv.has(n)?`<circle cx="${px}" cy="${py}" r="12" class="tw-mvc"/>`:"")+`<text x="${px}" y="${py}" class="tw-p${n==="ลัคนา"?" tw-lg":""}${mv.has(n)?" tw-mv":""}">${TR_GL[n]}</text>`})}
  {// วงนอก: ฤกษ์บน 27 ช่องตามองศา (ช่องละ 13°20′) และฤกษ์ล่าง 30 ช่องตามดิถี (ช่องละ 12° นับจากอาทิตย์) ของวาร 06.00 น.
   const R1=178,R2=206,Lang=L=>(-75-L/60)*Math.PI/180,sA=c["อาทิตย์"].A,mA=c["จันทร์"].A,w=waraAt(t);
   const sec=(a0,a1,r0,r1,cls)=>{const [x0,y0]=pt(a0,r1),[x1,y1]=pt(a1,r1),[x2,y2]=pt(a1,r0),[x3,y3]=pt(a0,r0),lg=Math.abs(a1-a0)>Math.PI?1:0;
