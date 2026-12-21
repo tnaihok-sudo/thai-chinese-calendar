@@ -789,8 +789,8 @@ function detail(d){const I=cur.days[d-1],lu=I.lu,cn=I.cn,ci=I.ci,g=ci.god,o=ci.o
  ["วันจีน",`${cn.cn} · ${cn.txt}`],["ก้านฟ้ากิ่งดินของวัน",`${ci.B.day.cn} ${ci.B.day.th} · ${ci.B.day.el}`],
  ["เทพประจำวัน",`<span class="${g[2]?"cn-g":"cn-b"}">${cnGodTxt(g)}</span>`],["建除 ประจำวัน",`<span class="${o[2]===1?"cn-g":o[2]<0?"cn-b":""}">${cnOffTxt(o)}</span>`],
  ["ทิศมงคล",`喜神 ${dr.xi[0]} ${dr.xi[1]} · 财神 ${dr.cai[0]} ${dr.cai[1]} · 福神 ${dr.fu[0]} ${dr.fu[1]}`],
- ["ยาม黄道 (ยามดี)",hdTable(ci)],
- ["ยามดีจีนภาคใต้",neTable(ci)],
+ ["ยามดีร้ายมาตรฐาน",hdTable(ci)],
+ ["ยามดีร้ายต๋องซู",neTable(ci)],
  ["ฤกษ์บน",rkTxt(segs(I.y,I.m,I.d,moonRk),v=>RK_GRP9[v%9])],
  ["ฤกษ์ล่าง",rkTxt(segs(I.y,I.m,I.d,t=>{const q=langRerk(t);return q.r}),v=>LANG_NAMES[v-1])],
  ["อวมาน",`${I.av} ${I.isOn?'<span class="cn-b">(อวมานโอน ห้ามตั้งฤกษ์มงคล)</span>':""}`]];
