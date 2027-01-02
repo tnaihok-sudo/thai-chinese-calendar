@@ -776,17 +776,20 @@ const kjMid=cn=>((({0:8,1:5,2:2})[cn.yi%3]-cn.month)%9+9)%9+1,kjMXiu=cn=>(((cn.y
 // ชิ้นส่วนวงกลม: มุมเป็นองศา 0 = บน ตามเข็ม
 const kjP=(r,a)=>[(r*Math.sin(a*Math.PI/180)).toFixed(1),(-r*Math.cos(a*Math.PI/180)).toFixed(1)],kjSec=(r0,r1,a,b,c)=>`<path d="M${kjP(r1,a)}A${r1},${r1} 0 0 1 ${kjP(r1,b)}L${kjP(r0,b)}A${r0},${r0} 0 0 0 ${kjP(r0,a)}Z" class="${c}"/>`,
  kjTx=(x,y,t,z,c="")=>`<text x="${x}" y="${y}" style="font-size:${z}px" class="${c}">${t}</text>`;
+// ชื่อทิศสี่ด้าน ใต้อยู่บน ออกอยู่ซ้าย
+const kjDir=(x,y)=>kjTx(0,-y,"ใต้",18)+kjTx(0,y,"เหนือ",18)+kjTx(-x,0,"ออก",18)+kjTx(x,0,"ตก",18);
+// 28 ดาวตามทิศจริง: 青龍 ออก(ซ้าย) 玄武 เหนือ(ล่าง) 白虎 ตก(ขวา) 朱雀 ใต้(บน) เรียงทวนเข็ม
 function kjXiuSvg(x){const g=i=>CZ_XIU_G[i]==="1",sa=kjS(KJ_SA[x]);let o="";
- for(let j=1;j<29;j++){const i=(x+j)%28,a=i*360/28-180/28,c=a+180/28;o+=kjSec(160,i===x?238:222,a,a+360/28,`kj-s ${g(i)?"kj-g":"kj-b"}${i===x?" kj-on":""}`)+kjTx(...kjP(194,c),KJ_SX[i],i===x?30:21,"kj-w")}
- return `<svg viewBox="-244 -244 488 488" role="img" aria-label="วง 28 ดาว วันนี้ดาว${KJ_SR[x]} ${g(x)?"ดี":"ร้าย"}">${o}${kjTx(0,-62,KJ_SX[x],84,g(x)?"kj-tg":"kj-tb")}${kjTx(0,14,"ดาว"+KJ_SR[x],32)}${kjTx(0,54,`${sa[1]} ${KJ_SX[x]}${KJ_SXE[x%7]}${sa[0]}`,21)}${kjTx(0,92,g(x)?"ดาวดี":"ดาวร้าย",26,g(x)?"kj-tg":"kj-tb")}</svg>`}
-// วงปี: อาทิตย์เดินตามเข็ม เริ่มลิบชุนด้านบน วงใน 12 ราศีจีน วงกลาง 24 สารท ขีดนอก 72 ช่วง
-function kjSunSvg(L){const A=l=>((l-315)%360+360)%360,a=A(L),k=Math.floor(a/5);let o="";
- for(let i=0;i<12;i++){const l=i*30,q=A(l),p=(22-i)%12,on=Math.floor(L/30)===i;o+=kjSec(104,142,q,q+30,"kj-s kj-f"+CN_BR_E[p]+(on?" kj-sun":""))+kjTx(...kjP(123,q+15),CN_BR[p],20,CN_BR_E[p]===3?"kj-k2":"kj-w")}
- for(let i=0;i<24;i++){const q=A(i*15),on=Math.floor(L/15)===i;o+=kjSec(142,212,q,q+15,"kj-s "+["kj-sp","kj-su","kj-au","kj-wi"][Math.floor(q/90)]+(on?" kj-sun":""));const [x,y]=kjP(178,q+7.5),w=Math.floor(q/90)===2?"kj-k2":"kj-w";o+=kjTx(x,+y-10,CN_JQ[i][0],18,w)+kjTx(x,+y+10,CN_JQ[i][1],18,w)}
+ for(let j=1;j<29;j++){const i=(x+j)%28,c=270-(i-3)*360/28,a=c-180/28;o+=kjSec(160,i===x?238:222,a,a+360/28,`kj-s ${g(i)?"kj-g":"kj-b"}${i===x?" kj-on":""}`)+kjTx(...kjP(194,c),KJ_SX[i],i===x?30:21,"kj-w")}
+ return `<svg viewBox="-244 -244 488 488" role="img" aria-label="วง 28 ดาว ใต้อยู่บน วันนี้ดาว${KJ_SR[x]} ${g(x)?"ดี":"ร้าย"}">${o}${[[0,-142,"朱雀 ใต้"],[0,142,"玄武 เหนือ"],[-134,-10,"青龍"],[-134,11,"ออก"],[134,-10,"白虎"],[134,11,"ตก"]].map(q=>kjTx(...q,17)).join("")}${kjTx(0,-62,KJ_SX[x],84,g(x)?"kj-tg":"kj-tb")}${kjTx(0,14,"ดาว"+KJ_SR[x],32)}${kjTx(0,54,`${sa[1]} ${KJ_SX[x]}${KJ_SXE[x%7]}${sa[0]}`,21)}${kjTx(0,92,g(x)?"ดาวดี":"ดาวร้าย",26,g(x)?"kj-tg":"kj-tb")}</svg>`}
+// วงปี: ใต้อยู่บน (夏至 午) อาทิตย์เดินตามเข็ม วงใน 12 กิ่งเดือนซึ่งตรงกับทิศ วงกลาง 24 สารท ขีดนอก 72 ช่วง
+function kjSunSvg(L){const A=l=>((l-90)%360+360)%360,a=A(L),k=INT(((L-315+360)%360)/5),sn=i=>INT(((i*15-315+360)%360)/90);let o="";
+ for(let i=0;i<12;i++){const q=A(i*30-15),p=(i+3)%12,on=INT(((L+15)%360)/30)===i;o+=kjSec(104,142,q,q+30,"kj-s kj-f"+CN_BR_E[p]+(on?" kj-sun":""))+kjTx(...kjP(123,q+15),CN_BR[p],20,CN_BR_E[p]===3?"kj-k2":"kj-w")}
+ for(let i=0;i<24;i++){const q=A(i*15),on=Math.floor(L/15)===i;o+=kjSec(142,212,q,q+15,"kj-s "+["kj-sp","kj-su","kj-au","kj-wi"][sn(i)]+(on?" kj-sun":""));const [x,y]=kjP(178,q+7.5),w=sn(i)===2?"kj-k2":"kj-w";o+=kjTx(x,+y-10,CN_JQ[i][0],18,w)+kjTx(x,+y+10,CN_JQ[i][1],18,w)}
  for(const l of [27,117,207,297])o+=kjSec(214,219,A(l),A(l)+18,"kj-e");
- for(let i=0;i<72;i++)o+=kjSec(221,i===k?238:230,i*5+.6,i*5+4.4,i===k?"kj-sunf":INT(i/3)===INT(k/3)?"kj-tk kj-t3":"kj-tk");
+ for(let i=0;i<72;i++)o+=kjSec(221,i===k?238:230,i*5+225.6,i*5+229.4,i===k?"kj-sunf":INT(i/3)===INT(k/3)?"kj-tk kj-t3":"kj-tk");
  const [sx,sy]=kjP(91,a);
- return `<svg viewBox="-244 -244 488 488" role="img" aria-label="วงปี ตำแหน่งอาทิตย์วันนี้">${o}<line x1="0" y1="0" x2="${sx}" y2="${sy}" class="kj-ln"/><circle cx="${sx}" cy="${sy}" r="10" class="kj-sunf"/><circle r="76" class="kj-hub"/>${kjTx(0,-34,CN_JQ[Math.floor(L/15)],32)}${kjTx(0,4,kjS(KJ_HO[k])[0],26,"kj-ho")}${kjTx(0,38,`อาทิตย์ ${Math.floor(L)}°`,17)}</svg>`}
+ return `<svg viewBox="-270 -262 540 524" role="img" aria-label="วงปี ใต้อยู่บน ตำแหน่งอาทิตย์วันนี้">${o}${kjDir(254,249)}<line x1="0" y1="0" x2="${sx}" y2="${sy}" class="kj-ln"/><circle cx="${sx}" cy="${sy}" r="10" class="kj-sunf"/><circle r="76" class="kj-hub"/>${kjTx(0,-34,CN_JQ[Math.floor(L/15)],32)}${kjTx(0,4,kjS(KJ_HO[k])[0],26,"kj-ho")}${kjTx(0,38,`อาทิตย์ ${Math.floor(L)}°`,17)}</svg>`}
 // 3 ช่วงธรรมชาติ (候) ของสารทนี้ ชื่อจีนตัวใหญ่ คำไทยด้านล่าง วันเริ่ม-จบตามเวลาไทย
 const KJ_MO="ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.".split(" ");
 function kjHo3(I){const t0=Date.UTC(I.y,I.m-1,I.d),L=kjLon(I),k=INT(((L-315+360)%360)/5),f=k-k%3,st=i=>[I.y-1,I.y,I.y+1].map(y=>kjAt(y,(315+i%72*5)%360)).sort((a,b)=>Math.abs(a-t0)-Math.abs(b-t0))[0],D=t=>{const d=new Date(t);return d.getUTCDate()+" "+KJ_MO[d.getUTCMonth()]},tm=INT(L/15);
@@ -808,7 +811,7 @@ function kjHtml(I){const di=I.ci.B.day.i,s=di%10,b=di%12,mb=I.ci.B.month.i%12,cn
  {const L=kjLon(I);
   const p=(22-Math.floor(L/30))%12,w=kjHit(I,30);add("อาทิตย์อยู่ราศีจีน","太陽過宮",`${CN_BR_TH[p]} (${CN_BR[p]}宮)`+(w?`<small>ย้ายเข้าวันนี้ ${kjClock(w.t)}</small>`:""))}
  const mx=kjMXiu(cn);add("ดาวประจำเดือนจีน","月宿",`ดาว${KJ_SR[mx]} (${KJ_SX[mx]})`);
- return `<div class="gzs kj"><small>ข้อมูลประจำวันเพิ่มเติม</small><dl class="kj-l">${R.join("")}</dl></div>${JR}<div class="kj-2">${BL("ดาวประจำวัน 28 ดวง","二十八宿",kjXiuSvg(x))}${BL("อาทิตย์ในรอบปี","二十四節氣 七十二候",kjSunSvg(kjLon(I))+`<small class="ne-n">วงใน 12 ราศีจีน · วงกลาง 24 สารท · ขีดนอก 72 ช่วงธรรมชาติ · แถบน้ำตาล ช่วงธาตุดิน</small>`+kjHo3(I))}</div>${TH}${MG}${GE}`}
+ return `<div class="gzs kj"><small>ข้อมูลประจำวันเพิ่มเติม</small><dl class="kj-l">${R.join("")}</dl></div>${JR}<div class="kj-2">${BL("ดาวประจำวัน 28 ดวง ใต้อยู่บน","二十八宿",kjXiuSvg(x))}${BL("อาทิตย์ในรอบปี ใต้อยู่บน","二十四節氣 七十二候",kjSunSvg(kjLon(I))+`<small class="ne-n">วงใน 12 กิ่งเดือนจีนตามทิศ · วงกลาง 24 สารท · ขีดนอก 72 ช่วงธรรมชาติ · แถบน้ำตาล ช่วงธาตุดิน</small>`+kjHo3(I))}</div>${TH}${MG}${GE}`}
 /*KJ-END*/
 /*CN-END*/
 /*CZ-START 择日 ฤกษ์จีน: ตาราง宜忌 吉神凶神 ตาม《协纪辨方书》 ข้อมูลจาก lunar-javascript (MIT, Copyright (c) 2018 6tail) ถอดรหัสด้วยโค้ดของเราเอง*/
